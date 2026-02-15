@@ -1,0 +1,166 @@
+/* 
+Bootstrap ja fez 90% do trabalho, isso aqui é só ajuste fino
+*/
+
+/* cores que escolhi, testei contraste no coolors.co 
+   azul e verde passaram no teste de contraste, pode confiar */
+   :root {
+    --azul: #004080;     /* azul escuro, combina com tecnologia */
+    --verde: #2a6f4b;   /* verde mais fechado, passa seriedade */
+    --foco: #ffb347;    /* laranja pra quando a pessoa usa TAB */
+    --cinza: #2c3e50;   /* cinza azulado, bom pra texto longo */
+}
+
+/* fonte padrão do site */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--cinza);
+    line-height: 1.6; /* espaço entre linhas, mais confortavel de ler */
+}
+
+/* MENU FIXO */
+/* compensar o espaço do menu fixo */
+main {
+    padding-top: 4.75rem;
+}
+
+/* garantir que o menu fique acima de tudo */
+.navbar.fixed-top {
+    z-index: 1000;
+}
+
+/* PRA QUEM USA TECLADO */
+/* quando a pessoa navega com TAB, aparece essa borda laranja */
+:focus-visible {
+    outline: 0.1875rem solid var(--foco);
+    outline-offset: 0.25rem;
+    border-radius: 0.125rem;
+}
+
+/* SKIP LINK - PULAR MENU */
+/* escondido em cima da tela; ao dar TAB (primeiro foco), aparece e dá pra clicar */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    padding: 0.75rem 1.25rem;
+    background: var(--azul);
+    color: white !important;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 0.5rem 0;
+    transform: translateY(-100%);
+    transition: transform 0.2s ease-out;
+}
+
+/* quando recebe foco (TAB), desce e fica visível */
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 0.1875rem solid var(--foco);
+    outline-offset: 2px;
+}
+
+.skip-link:hover {
+    color: white !important;
+    background: #002856;
+}
+
+/* LINKS */
+/* sublinhado pra nao depender so de cor */
+a {
+    color: var(--azul);
+    text-underline-offset: 0.2rem;
+    text-decoration-thickness: 0.1rem;
+}
+
+/* quando passa o mouse fica mais escuro */
+a:hover {
+    color: #002856;
+}
+
+/* BOTOES */
+.btn-primary {
+    background: var(--azul) !important;
+    border-color: var(--azul) !important;
+}
+
+.btn-outline-primary {
+    border: 0.125rem solid var(--azul) !important;
+    color: var(--azul) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: var(--azul) !important;
+    color: white !important;
+}
+
+/* CORES DE FUNDO E TEXTO */
+.bg-success {
+    background-color: var(--verde) !important;
+}
+
+.text-success {
+    color: var(--verde) !important;
+}
+
+/* BOTÕES DO MENU - Início, Cursos, Depoimentos, Contato */
+.navbar-nav .nav-link {
+    color: var(--cinza) !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.15rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(0, 64, 128, 0.08);
+    color: var(--azul) !important;
+}
+
+
+/* RESPONSIVIDADE */
+/* celular: textos menores pra caber na tela */
+@media (max-width: 768px) {
+    .display-3 { font-size: 2.5rem; }
+    .display-5 { font-size: 1.8rem; }
+    
+    /* ajustar padding do main em telas pequenas */
+    main {
+        padding-top: 4.375rem;
+    }
+    
+    /* botões menores em telas pequenas */
+    .btn-lg {
+        font-size: 1rem;
+        padding: 0.5rem 1.5rem;
+    }
+    
+    /* garantir espaçamento entre elementos */
+    .row.g-4 > * {
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* telas muito pequenas */
+@media (max-width: 576px) {
+    .display-3 { font-size: 2rem; }
+    
+    /* botões em coluna em telas muito pequenas */
+    .d-flex.flex-wrap.gap-3 {
+        flex-direction: column;
+    }
+    
+    .d-flex.flex-wrap.gap-3 .btn {
+        width: 100%;
+    }
+}
+
+/* espaçamento padrão pros textos */
+p, li, h1, h2, h3, h4, h5, h6 {
+    margin-top: 1.2em;
+    margin-bottom: 0.8em;
+    line-height: 1.5;
+}
